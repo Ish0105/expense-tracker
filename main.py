@@ -1,0 +1,49 @@
+import json
+import os
+from datetime import date
+
+file='expenses.json'
+
+def load():
+    if not os.path.exists(file):
+        return []
+    try:
+        with open(file, 'r') as f:
+            return json.load(f)
+    except json.JSONDecodeError:
+        print("Error: JSON file is corrupted")
+
+def save(expenses):
+    with open(file, 'w') as f:
+        json.dump(expenses, f, indent=2)
+
+def nextid(expenses):
+    return max((e['id'] for e in expenses), default=0)+1
+
+def add(expenses):
+    try:
+        amount=float(input("Enter the amount: "))
+    except ValueError or amount<0:
+        print("Error: Enter valid amount in digits")
+    
+    category=input("Enter category of the expense: ")
+    note=input("What was the expense for: ")
+
+    expenses.append({'id':nextid(expenses),'amount':amount, 'category':category, 'note':note, 'date':str(date.today())})
+    save(expenses)
+    print("Added!")
+
+def main():
+    expenses=load()
+    while True:
+        print("\n1.) Add expense \n2.) View All \n3.) Quit")
+        ch=int(input("Enter your choice: "))
+        if ch==1:
+            add(expenses)
+        elif ch==3:
+            break
+        else:
+            print("Invalid Choice")
+
+if __name__ == '__main__':
+    main()
