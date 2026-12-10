@@ -33,13 +33,29 @@ def add(expenses):
     save(expenses)
     print("Added!")
 
+def viewall(expenses):
+    if not expenses:
+        print("No Expenses Found.")
+        return
+    
+    print(f"{'ID':<4} {'Date':<11} {'Category':<12} {'Amount':<10} Note")
+    print('-'*49)
+    for i in expenses:
+        print(f"{i['id']:<4} {i['date']:<11} {i['category']:<12} {i['amount']:<10.2f} {i['note']}")
+    print('-'*49)
+    print(f"Total={sum(i['amount'] for i in expenses):.2f}") 
+    print('-'*49)
+
 def main():
     expenses=load()
     while True:
-        print("\n1.) Add expense \n2.) View All \n3.) Quit")
+        print("\n1.) Add expense \n2.) View All \n3.) Quit\n")
         ch=int(input("Enter your choice: "))
+        print()
         if ch==1:
             add(expenses)
+        elif ch==2:
+            viewall(expenses)
         elif ch==3:
             break
         else:
