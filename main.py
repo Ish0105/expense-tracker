@@ -34,6 +34,7 @@ def add(expenses):
     print("Added!")
 
 def viewall(expenses):
+    expenses=load()
     if not expenses:
         print("No Expenses Found.")
         return
@@ -46,10 +47,27 @@ def viewall(expenses):
     print(f"Total={sum(i['amount'] for i in expenses):.2f}") 
     print('-'*49)
 
+def delete(expenses):
+    viewall(expenses)
+
+    try:
+        uid=int(input("Enter id of the expense to be deleted: "))
+        for e in expenses:
+            if e['id']==uid:
+                expenses.remove(e)
+                save(expenses)
+                print("Deleted!")
+                return
+        else:
+                print("No expense with that ID")
+    except ValueError:
+        print("Enter a valid ID")
+        return
+
 def main():
     expenses=load()
     while True:
-        print("\n1.) Add expense \n2.) View All \n3.) Quit\n")
+        print("\n1.) Add expense \n2.) View All \n3.) Delete \n4.) Quit\n")
         ch=int(input("Enter your choice: "))
         print()
         if ch==1:
@@ -57,6 +75,8 @@ def main():
         elif ch==2:
             viewall(expenses)
         elif ch==3:
+            delete(expenses)
+        elif ch==4:
             break
         else:
             print("Invalid Choice")
